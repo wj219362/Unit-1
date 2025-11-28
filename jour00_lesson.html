@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unité 1, Jour 0: Le français de survie - DEMO | Monsieur Britt</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ed8936; --success: #38a169; --danger: #e53e3e; --light: #edf2f7; --dark: #2d3748; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); overflow: hidden; }
+        .header { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: white; padding: 25px 40px; text-align: center; }
+        .header h1 { font-size: 1.8em; margin-bottom: 5px; }
+        .header .subtitle { font-size: 1.1em; opacity: 0.9; }
+        .header .meta { display: flex; justify-content: center; gap: 15px; margin-top: 12px; flex-wrap: wrap; }
+        .header .badge { background: var(--accent); padding: 4px 12px; border-radius: 15px; font-size: 0.85em; font-weight: bold; }
+        .header .badge.demo { background: #e53e3e; }
+        .copyright-header { background: rgba(0,0,0,0.2); padding: 6px; margin-top: 12px; border-radius: 8px; font-size: 0.8em; }
+        .login-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+        .login-box { background: white; padding: 35px; border-radius: 20px; text-align: center; max-width: 450px; width: 90%; }
+        .login-box h2 { color: var(--primary); margin-bottom: 15px; font-size: 1.5em; }
+        .login-box input, .login-box select { width: 100%; padding: 12px; margin: 6px 0; border: 2px solid var(--light); border-radius: 10px; font-size: 1em; }
+        .login-error { color: var(--danger); margin-top: 10px; font-size: 0.9em; }
+        .pair-section { background: #e6fffa; padding: 12px; border-radius: 10px; margin: 12px 0; border: 2px solid #38b2ac; }
+        .pair-toggle { display: flex; gap: 10px; justify-content: center; }
+        .pair-toggle button { padding: 8px 16px; border: 2px solid var(--secondary); background: white; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .pair-toggle button.active { background: var(--secondary); color: white; }
+        .partner-fields { display: none; }
+        .partner-fields.show { display: block; }
+        .nav-tabs { display: flex; background: var(--dark); overflow-x: auto; border-bottom: 3px solid var(--accent); }
+        .nav-tab { padding: 12px 15px; background: none; border: none; color: white; cursor: pointer; font-size: 0.85em; font-weight: 600; white-space: nowrap; transition: all 0.3s; border-bottom: 3px solid transparent; margin-bottom: -3px; position: relative; }
+        .nav-tab:hover { background: rgba(255,255,255,0.1); }
+        .nav-tab.active { background: var(--primary); border-bottom-color: var(--accent); }
+        .nav-tab.completed::after { content: '✓'; position: absolute; top: 2px; right: 2px; background: var(--success); color: white; width: 14px; height: 14px; border-radius: 50%; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+        .nav-tab.optional::after { content: '⭐'; position: absolute; top: 2px; right: 2px; font-size: 10px; }
+        .nav-tab.optional.completed::after { content: '✓'; background: var(--success); color: white; width: 14px; height: 14px; border-radius: 50%; font-size: 9px; display: flex; align-items: center; justify-content: center; }
+        .content { padding: 25px; }
+        .section { display: none; animation: fadeIn 0.4s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .section-header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 18px; border-radius: 12px; margin-bottom: 18px; text-align: center; }
+        .section-header h2 { margin-bottom: 3px; font-size: 1.4em; }
+        .optional-badge { background: #fef3c7; color: #92400e; padding: 4px 12px; border-radius: 15px; font-size: 0.8em; display: inline-block; margin-top: 8px; }
+        .score-display { background: linear-gradient(135deg, var(--success), #2f855a); color: white; padding: 12px 20px; border-radius: 10px; text-align: center; margin: 15px 0; display: inline-block; }
+        .score-display .big { font-size: 1.8em; font-weight: bold; }
+        .btn { padding: 10px 20px; border: none; border-radius: 10px; font-size: 0.95em; font-weight: 600; cursor: pointer; transition: all 0.3s; margin: 4px; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-accent { background: linear-gradient(135deg, var(--accent), #dd6b20); color: white; }
+        .btn-success { background: linear-gradient(135deg, var(--success), #2f855a); color: white; }
+        .btn-light { background: var(--light); color: var(--dark); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        .btn-controls { text-align: center; margin: 15px 0; }
+        
+        /* TEACHING SECTION STYLES */
+        .teaching-section { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 3px solid #f59e0b; border-radius: 15px; padding: 20px; margin: 20px 0; }
+        .teaching-section h3 { color: #92400e; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .teaching-subsection { background: white; border-radius: 10px; padding: 15px; margin: 15px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .teaching-subsection h4 { color: var(--primary); margin-bottom: 10px; border-bottom: 2px solid var(--light); padding-bottom: 8px; }
+        .vocab-intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 15px 0; }
+        .vocab-intro-card { background: linear-gradient(135deg, #ebf8ff, #e6fffa); border: 2px solid #4299e1; border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; transition: transform 0.2s; }
+        .vocab-intro-card:hover { transform: scale(1.02); }
+        .vocab-intro-card .french { font-size: 1.3em; font-weight: bold; color: var(--primary); }
+        .vocab-intro-card .english { color: #666; font-size: 0.9em; margin-top: 5px; }
+        .vocab-intro-card .pronunciation { color: #805ad5; font-style: italic; font-size: 0.85em; margin-top: 3px; }
+        .discussion-box { background: #f0fff4; border-left: 4px solid var(--success); padding: 15px; margin: 10px 0; border-radius: 0 10px 10px 0; }
+        .discussion-box h5 { color: #276749; margin-bottom: 8px; }
+        .cultural-note { background: #faf5ff; border: 2px solid #d6bcfa; border-radius: 10px; padding: 15px; margin: 15px 0; }
+        .cultural-note h5 { color: #6b46c1; margin-bottom: 8px; }
+        .teacher-script { background: #fff5f5; border-left: 4px solid #e53e3e; padding: 15px; margin: 10px 0; border-radius: 0 10px 10px 0; }
+        .teacher-script h5 { color: #c53030; margin-bottom: 8px; }
+        .teacher-script p { font-style: italic; }
+        .practice-prompt { background: #ebf8ff; border: 2px dashed #4299e1; padding: 15px; border-radius: 10px; margin: 15px 0; text-align: center; }
+        .practice-prompt h5 { color: #2b6cb0; margin-bottom: 8px; }
+        
+        /* Activity styles */
+        .flashcard-container { max-width: 650px; margin: 0 auto; }
+        .flashcard { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 20px; padding: 50px 35px; text-align: center; cursor: pointer; min-height: 220px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 8px 25px rgba(0,0,0,0.2); transition: transform 0.3s; }
+        .flashcard:hover { transform: scale(1.02); }
+        .flashcard .word { font-size: 2.5em; font-weight: bold; }
+        .flashcard .hint { margin-top: 12px; opacity: 0.8; font-size: 0.95em; }
+        .flashcard-counter { text-align: center; font-size: 1.2em; font-weight: bold; color: var(--primary); margin: 15px 0; }
+        .answer-box { background: #c6f6d5; color: var(--success); padding: 20px; border-radius: 12px; text-align: center; font-size: 1.8em; font-weight: bold; margin: 15px 0; }
+        .matching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; max-width: 750px; margin: 0 auto; }
+        .match-column h4 { text-align: center; color: var(--primary); margin-bottom: 12px; }
+        .match-item { padding: 12px; border: 3px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; transition: all 0.3s; text-align: center; font-weight: bold; font-size: 0.95em; }
+        .match-item:hover { border-color: var(--secondary); }
+        .match-item.selected { border-color: var(--accent); background: #fef3c7; }
+        .match-item.correct { border-color: var(--success); background: #c6f6d5; pointer-events: none; }
+        .match-item.incorrect { border-color: var(--danger); background: #fed7d7; }
+        .sentence-area { background: var(--light); border-radius: 12px; padding: 20px; margin: 15px 0; }
+        .sentence-target { min-height: 60px; background: white; border: 3px dashed var(--secondary); border-radius: 10px; padding: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin-bottom: 15px; }
+        .sentence-target.correct { border-color: var(--success); background: #c6f6d5; }
+        .sentence-target.incorrect { border-color: var(--danger); background: #fed7d7; }
+        .word-bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .word-tile { padding: 10px 16px; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.3s; font-size: 0.9em; }
+        .word-tile:hover { transform: scale(1.05); }
+        .word-tile.placed { background: #ccc; color: #666; cursor: default; }
+        .word-tile.in-target { background: var(--accent); cursor: pointer; }
+        .spelling-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+        .spelling-card { background: white; border: 2px solid var(--light); border-radius: 12px; padding: 15px; text-align: center; }
+        .spelling-card .english { font-size: 1.1em; color: var(--primary); font-weight: bold; margin-bottom: 8px; }
+        .spelling-input { width: 100%; max-width: 250px; padding: 10px; border: 2px solid var(--light); border-radius: 8px; font-size: 1em; text-align: center; }
+        .spelling-input.correct { border-color: var(--success); background: #c6f6d5; }
+        .spelling-input.incorrect { border-color: var(--danger); background: #fed7d7; }
+        
+        /* Grammar styles */
+        .grammar-section { background: #f8fafc; border-radius: 12px; padding: 20px; margin: 15px 0; }
+        .grammar-section h3 { color: var(--primary); margin-bottom: 12px; border-bottom: 2px solid var(--light); padding-bottom: 8px; }
+        .grammar-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 0.95em; }
+        .grammar-table th { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 12px; }
+        .grammar-table td { border: 2px solid var(--light); padding: 10px; text-align: center; }
+        .grammar-table tr:nth-child(even) { background: #f8fafc; }
+        .grammar-table .formal { background: #bee3f8; }
+        .grammar-table .informal { background: #fef3c7; }
+        .grammar-example { background: white; border-left: 4px solid var(--accent); padding: 12px 15px; margin: 10px 0; border-radius: 0 8px 8px 0; }
+        .grammar-example .french { font-size: 1.1em; font-weight: bold; color: var(--primary); }
+        .grammar-example .english { color: #666; font-style: italic; }
+        .grammar-tip { background: #e6fffa; border: 2px solid #38b2ac; padding: 15px; border-radius: 10px; margin: 15px 0; }
+        .grammar-tip h4 { color: #234e52; margin-bottom: 8px; }
+        .grammar-quiz { background: white; border: 2px solid var(--light); border-radius: 10px; padding: 15px; margin: 15px 0; }
+        .grammar-quiz-item { margin: 12px 0; padding: 10px; background: #f8fafc; border-radius: 8px; }
+        .grammar-quiz-item p { margin-bottom: 8px; font-weight: bold; }
+        .grammar-quiz-options { display: flex; gap: 10px; flex-wrap: wrap; }
+        .grammar-quiz-option { padding: 8px 16px; border: 2px solid var(--light); border-radius: 8px; cursor: pointer; transition: all 0.3s; }
+        .grammar-quiz-option:hover { border-color: var(--secondary); }
+        .grammar-quiz-option.correct { background: #c6f6d5; border-color: var(--success); }
+        .grammar-quiz-option.incorrect { background: #fed7d7; border-color: var(--danger); }
+        
+        .story-box { background: linear-gradient(135deg, #faf5ff, #f3e8ff); border: 2px solid #d6bcfa; border-radius: 12px; padding: 20px; line-height: 1.9; font-size: 1.05em; }
+        .story-box .highlight { background: #fef3c7; padding: 2px 5px; border-radius: 4px; }
+        .questions-box { background: white; border: 2px solid var(--light); border-radius: 12px; padding: 18px; margin-top: 15px; }
+        .question-item { margin: 12px 0; }
+        .question-item label { display: block; font-weight: bold; margin-bottom: 6px; }
+        .question-input { width: 100%; padding: 10px; border: 2px solid var(--light); border-radius: 8px; font-size: 1em; }
+        .question-input.correct { border-color: var(--success); background: #c6f6d5; }
+        .question-input.incorrect { border-color: var(--danger); background: #fed7d7; }
+        .drawing-container { text-align: center; }
+        .drawing-word { font-size: 1.8em; color: var(--primary); font-weight: bold; margin: 15px 0; }
+        .drawing-hint { color: #666; margin-bottom: 12px; }
+        #drawingCanvas { border: 3px solid var(--dark); border-radius: 12px; background: white; cursor: crosshair; touch-action: none; max-width: 100%; }
+        .drawing-tools { margin: 12px 0; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .color-btn { width: 35px; height: 35px; border-radius: 50%; border: 3px solid #333; cursor: pointer; }
+        .color-btn.active { border-width: 4px; transform: scale(1.1); }
+        .drawing-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 20px; }
+        .drawing-thumb { border: 2px solid var(--light); border-radius: 8px; padding: 8px; text-align: center; }
+        .drawing-thumb img { max-width: 100%; border-radius: 4px; }
+        .drawing-thumb p { font-size: 0.85em; color: #666; margin-top: 5px; }
+        .audio-card { background: linear-gradient(135deg, #ebf8ff, #e6fffa); border: 2px solid #4299e1; border-radius: 12px; padding: 15px; margin: 12px 0; display: flex; align-items: center; gap: 12px; }
+        .audio-btn { width: 45px; height: 45px; border-radius: 50%; background: var(--primary); color: white; border: none; cursor: pointer; font-size: 1.2em; flex-shrink: 0; }
+        .audio-btn:hover { background: var(--secondary); }
+        .quiz-question { background: var(--light); border-radius: 12px; padding: 15px; margin: 12px 0; }
+        .quiz-question p { font-weight: bold; margin-bottom: 12px; }
+        .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .quiz-option { padding: 10px; background: white; border: 2px solid var(--light); border-radius: 8px; cursor: pointer; transition: all 0.3s; font-size: 0.9em; }
+        .quiz-option:hover { border-color: var(--secondary); }
+        .quiz-option.correct { background: #c6f6d5; border-color: var(--success); }
+        .quiz-option.incorrect { background: #fed7d7; border-color: var(--danger); }
+        .quiz-option.disabled { pointer-events: none; }
+        .completion-screen { background: linear-gradient(135deg, #f0fff4, #e6fffa); border: 4px solid var(--success); border-radius: 20px; padding: 25px; text-align: center; }
+        .completion-screen.incomplete { border-color: var(--danger); background: linear-gradient(135deg, #fff5f5, #fed7d7); }
+        .student-info-locked { background: var(--dark); color: white; padding: 18px; border-radius: 12px; margin: 15px 0; font-size: 1.2em; }
+        .checklist { text-align: left; max-width: 350px; margin: 15px auto; }
+        .checklist-item { display: flex; justify-content: space-between; padding: 10px 12px; margin: 6px 0; border-radius: 8px; font-weight: bold; font-size: 0.95em; }
+        .checklist-item.done { background: #c6f6d5; color: var(--success); }
+        .checklist-item.not-done { background: #fed7d7; color: var(--danger); }
+        .checklist-item.optional { background: #fef3c7; color: #92400e; }
+        .checklist-item.optional.done { background: #c6f6d5; color: var(--success); }
+        .big-checkmark { font-size: 4em; color: var(--success); margin: 15px 0; }
+        .big-x { font-size: 4em; color: var(--danger); margin: 15px 0; }
+        .progress-bar { position: fixed; bottom: 15px; right: 15px; background: white; padding: 12px 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); font-size: 0.8em; z-index: 1000; max-width: 180px; }
+        .progress-bar .title { font-weight: bold; color: var(--primary); margin-bottom: 6px; font-size: 0.95em; }
+        .progress-bar .student-name { background: var(--light); padding: 4px 8px; border-radius: 5px; margin-bottom: 6px; font-weight: bold; font-size: 0.85em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .progress-row { display: flex; justify-content: space-between; margin: 2px 0; font-size: 0.85em; }
+        .progress-row.optional { color: #92400e; }
+        .time-display { font-size: 0.8em; color: #666; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--light); }
+        
+        /* Creation activity */
+        .creation-prompt { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; border-radius: 12px; padding: 20px; margin: 15px 0; text-align: center; }
+        .creation-prompt h4 { color: #92400e; margin-bottom: 10px; }
+        .creation-textarea { width: 100%; min-height: 120px; padding: 15px; border: 2px solid var(--light); border-radius: 10px; font-size: 1.1em; font-family: inherit; resize: vertical; }
+        
+        @media (max-width: 768px) { .matching-grid, .quiz-options { grid-template-columns: 1fr; } .flashcard .word { font-size: 1.8em; } .progress-bar { bottom: 10px; right: 10px; left: 10px; max-width: none; } .nav-tab { padding: 10px 8px; font-size: 0.75em; } .vocab-intro-grid { grid-template-columns: 1fr 1fr; } }
+        @media print { .nav-tabs, .progress-bar, .btn, .login-overlay { display: none !important; } .section { display: block !important; } }
+    </style>
+</head>
+<body>
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <h2>🇫🇷 Bienvenue! - Jour 0</h2>
+            <p style="color: var(--danger); font-weight: bold; margin-bottom: 8px;">📚 DEMO / INTRODUCTION</p>
+            <p style="color: #666; margin-bottom: 12px;">Les salutations et expressions polies</p>
+            <p style="color: var(--primary); font-size: 0.9em; margin-bottom: 12px;">⏱️ Full lesson with all activities</p>
+            <div class="pair-section">
+                <div style="color: #234e52; margin-bottom: 8px; font-weight: bold;">👥 Solo ou en équipe?</div>
+                <div class="pair-toggle">
+                    <button id="soloBtn" class="active" onclick="setPairMode(false)">Solo</button>
+                    <button id="pairBtn" onclick="setPairMode(true)">Équipe</button>
+                </div>
+            </div>
+            <input type="text" id="student1First" placeholder="Prénom" autocomplete="off">
+            <input type="text" id="student1Last" placeholder="Nom de famille" autocomplete="off">
+            <div id="partnerFields" class="partner-fields">
+                <input type="text" id="student2First" placeholder="Prénom du partenaire" autocomplete="off">
+                <input type="text" id="student2Last" placeholder="Nom du partenaire" autocomplete="off">
+            </div>
+            <select id="studentClass">
+                <option value="">Choisis ta classe</option>
+                <option value="5T">5T</option>
+                <option value="6S">6S</option>
+                <option value="6/7T">6/7T</option>
+                <option value="7S">7S</option>
+                <option value="7W">7W</option>
+            </select>
+            <button class="btn btn-success" style="width: 100%; margin-top: 12px; padding: 12px;" onclick="startLesson()">Commencer! →</button>
+            <div id="loginError" class="login-error"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🇫🇷 Unité 1, Jour 0: Le français de survie</h1>
+            <div class="subtitle">Greetings & Polite Expressions - DEMO</div>
+            <div class="meta">
+                <span class="badge demo">Jour 0 - DEMO</span>
+                <span class="badge">All Activities</span>
+            </div>
+            <div class="copyright-header">© Monsieur Britt | Core French</div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" id="tab-accueil" onclick="showSection('accueil')">🏠 Accueil</button>
+            <button class="nav-tab" id="tab-lecon" onclick="showSection('lecon')">👨‍🏫 Leçon</button>
+            <button class="nav-tab" id="tab-flashcards" onclick="showSection('flashcards')">🎴 Flash</button>
+            <button class="nav-tab" id="tab-defEN" onclick="showSection('defEN')">📖 Déf EN</button>
+            <button class="nav-tab" id="tab-defFR" onclick="showSection('defFR')">🇫🇷 Déf FR</button>
+            <button class="nav-tab" id="tab-phrases" onclick="showSection('phrases')">📝 Phrases</button>
+            <button class="nav-tab" id="tab-spelling" onclick="showSection('spelling')">🔤 Ortho</button>
+            <button class="nav-tab" id="tab-grammaire" onclick="showSection('grammaire')">📚 Gram</button>
+            <button class="nav-tab" id="tab-lecture" onclick="showSection('lecture')">📖 Lecture</button>
+            <button class="nav-tab" id="tab-creation" onclick="showSection('creation')">✍️ Création</button>
+            <button class="nav-tab optional" id="tab-dessin" onclick="showSection('dessin')">🎨 Dessin</button>
+            <button class="nav-tab" id="tab-audio" onclick="showSection('audio')">🔊 Audio</button>
+            <button class="nav-tab" id="tab-quiz" onclick="showSection('quiz')">❓ Quiz</button>
+            <button class="nav-tab" id="tab-complete" onclick="showSection('complete')">✅ Fini</button>
+        </nav>
+
+        <div class="content">
+            <!-- ACCUEIL -->
+            <div id="accueil" class="section active">
+                <div class="section-header">
+                    <h2>🎯 Jour 0: Introduction & Demo</h2>
+                    <p>Les salutations et expressions polies</p>
+                </div>
+                
+                <div style="background: #fed7d7; border: 2px solid #e53e3e; padding: 15px; border-radius: 12px; margin-bottom: 20px;">
+                    <h4 style="color: #c53030;">📚 This is Day 0 - Demo Day!</h4>
+                    <p style="color: #c53030;">Today we will learn ALL the activities together. On Days 1-10, you will do fewer activities each day.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 15px 0;">
+                    <div style="background: #ebf8ff; padding: 15px; border-radius: 10px; border-left: 4px solid var(--secondary);"><h4 style="color: var(--primary);">📚 Vocabulaire</h4><p style="font-size: 0.9em;">10 essential greetings</p></div>
+                    <div style="background: #f0fff4; padding: 15px; border-radius: 10px; border-left: 4px solid var(--success);"><h4 style="color: var(--success);">🗣️ Communication</h4><p style="font-size: 0.9em;">Formal vs informal</p></div>
+                    <div style="background: #fef3c7; padding: 15px; border-radius: 10px; border-left: 4px solid var(--accent);"><h4 style="color: #92400e;">✍️ Écriture</h4><p style="font-size: 0.9em;">Building sentences</p></div>
+                    <div style="background: #faf5ff; padding: 15px; border-radius: 10px; border-left: 4px solid #805ad5;"><h4 style="color: #553c9a;">🌍 Culture</h4><p style="font-size: 0.9em;">French customs</p></div>
+                </div>
+
+                <div style="background: white; border: 2px solid var(--light); border-radius: 12px; padding: 15px; margin-top: 15px;">
+                    <h4 style="color: var(--primary); margin-bottom: 10px;">📋 Today's Activities (ALL):</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; font-size: 0.9em;">
+                        <div>👨‍🏫 Leçon (Teacher)</div>
+                        <div>🎴 Flashcards (10)</div>
+                        <div>📖 Definitions EN (8)</div>
+                        <div>🇫🇷 Definitions FR (8)</div>
+                        <div>📝 Phrases (10)</div>
+                        <div>🔤 Spelling (10)</div>
+                        <div>📚 Grammar</div>
+                        <div>📖 Lecture (5 Q)</div>
+                        <div>✍️ Création</div>
+                        <div>⭐ Dessin (optional)</div>
+                        <div>🔊 Audio (6)</div>
+                        <div>❓ Quiz (20)</div>
+                    </div>
+                </div>
+                
+                <div class="btn-controls" style="margin-top: 18px;">
+                    <button class="btn btn-success" onclick="showSection('lecon')" style="padding: 12px 30px;">Start with Leçon →</button>
+                </div>
+            </div>
+
+            <!-- LEÇON (Teacher-led instruction) -->
+            <div id="lecon" class="section">
+                <div class="section-header">
+                    <h2>👨‍🏫 Leçon: Teacher Introduction</h2>
+                    <p>Follow along with Monsieur Britt</p>
+                </div>
+
+                <div class="teaching-section">
+                    <h3>📚 Learning Objectives</h3>
+                    <div class="teaching-subsection">
+                        <h4>By the end of this unit, you will be able to:</h4>
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li>✅ Greet people appropriately in French (formal and informal)</li>
+                            <li>✅ Ask and answer "How are you?"</li>
+                            <li>✅ Use polite expressions (please, thank you, excuse me)</li>
+                            <li>✅ Say goodbye in different ways</li>
+                            <li>✅ Know when to use "vous" vs "tu"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="teaching-section">
+                    <h3>🗣️ Key Vocabulary - Listen and Repeat</h3>
+                    <p style="color: #92400e; margin-bottom: 15px;">Click each card to hear the pronunciation. Repeat after Monsieur Britt!</p>
+                    
+                    <div class="vocab-intro-grid">
+                        <div class="vocab-intro-card" onclick="speak('Bonjour')">
+                            <div class="french">Bonjour</div>
+                            <div class="english">Hello / Good day</div>
+                            <div class="pronunciation">bohn-ZHOOR</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Au revoir')">
+                            <div class="french">Au revoir</div>
+                            <div class="english">Goodbye</div>
+                            <div class="pronunciation">oh ruh-VWAHR</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Merci')">
+                            <div class="french">Merci</div>
+                            <div class="english">Thank you</div>
+                            <div class="pronunciation">mair-SEE</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Sil vous plaît')">
+                            <div class="french">S'il vous plaît</div>
+                            <div class="english">Please (formal)</div>
+                            <div class="pronunciation">seel voo PLAY</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Comment allez-vous')">
+                            <div class="french">Comment allez-vous?</div>
+                            <div class="english">How are you? (formal)</div>
+                            <div class="pronunciation">koh-mahn tah-lay VOO</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Je vais bien')">
+                            <div class="french">Je vais bien</div>
+                            <div class="english">I'm fine / I'm doing well</div>
+                            <div class="pronunciation">zhuh vay BYEH</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Excusez-moi')">
+                            <div class="french">Excusez-moi</div>
+                            <div class="english">Excuse me (formal)</div>
+                            <div class="pronunciation">ex-koo-zay MWAH</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('De rien')">
+                            <div class="french">De rien</div>
+                            <div class="english">You're welcome</div>
+                            <div class="pronunciation">duh RYEH</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Salut')">
+                            <div class="french">Salut</div>
+                            <div class="english">Hi / Bye (informal)</div>
+                            <div class="pronunciation">sah-LOO</div>
+                        </div>
+                        <div class="vocab-intro-card" onclick="speak('Ça va')">
+                            <div class="french">Ça va?</div>
+                            <div class="english">How's it going? (informal)</div>
+                            <div class="pronunciation">sah VAH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teaching-section">
+                    <h3>🎭 The Big Concept: Formal vs Informal</h3>
+                    
+                    <div class="teacher-script">
+                        <h5>🎤 Teacher Script:</h5>
+                        <p>"In French, we have TWO ways to say most things - a FORMAL way and an INFORMAL way. This is very different from English! In English, you say 'How are you?' to everyone. But in French, we change our words depending on WHO we're talking to."</p>
+                    </div>
+
+                    <div class="teaching-subsection">
+                        <h4>👔 FORMAL French (VOUS)</h4>
+                        <p>Use with:</p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>Teachers (like Monsieur Britt!)</li>
+                            <li>Adults you don't know well</li>
+                            <li>People in stores, restaurants, offices</li>
+                            <li>Anyone older than you (to show respect)</li>
+                            <li>Your boss or principal</li>
+                        </ul>
+                    </div>
+
+                    <div class="teaching-subsection">
+                        <h4>👕 INFORMAL French (TU)</h4>
+                        <p>Use with:</p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>Friends your age</li>
+                            <li>Brothers and sisters</li>
+                            <li>Classmates</li>
+                            <li>Pets (yes, really! 🐕)</li>
+                            <li>Young children</li>
+                        </ul>
+                    </div>
+
+                    <div class="discussion-box">
+                        <h5>💬 Class Discussion:</h5>
+                        <p>Would you use FORMAL or INFORMAL with...</p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>Your best friend? → <strong>INFORMAL</strong></li>
+                            <li>The school principal? → <strong>FORMAL</strong></li>
+                            <li>A cashier at the store? → <strong>FORMAL</strong></li>
+                            <li>Your pet hamster? → <strong>INFORMAL</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="teaching-section">
+                    <h3>🌍 Cultural Connection</h3>
+                    
+                    <div class="cultural-note">
+                        <h5>🇫🇷 Did You Know?</h5>
+                        <p>In France, being polite is VERY important. French people always say "Bonjour" when entering a store, and "Au revoir" when leaving - even to strangers! It's considered rude not to greet people.</p>
+                    </div>
+
+                    <div class="cultural-note">
+                        <h5>💋 La Bise (The Kiss)</h5>
+                        <p>In France, friends and family often greet each other with "la bise" - a kiss on each cheek! The number of kisses depends on the region (1-4 kisses!). This is for friends and family, not for formal situations.</p>
+                    </div>
+
+                    <div class="cultural-note">
+                        <h5>🤝 Formal Greetings</h5>
+                        <p>In formal situations, French people shake hands. Men and women both shake hands in professional settings. Always use "Bonjour, Monsieur" or "Bonjour, Madame" to show respect.</p>
+                    </div>
+                </div>
+
+                <div class="teaching-section">
+                    <h3>🎯 Practice Together</h3>
+                    
+                    <div class="practice-prompt">
+                        <h5>👥 Partner Practice</h5>
+                        <p>Practice this conversation with your neighbour:</p>
+                    </div>
+
+                    <div class="teaching-subsection">
+                        <h4>Conversation 1: With Your Teacher (FORMAL)</h4>
+                        <div style="background: #bee3f8; padding: 15px; border-radius: 10px; margin-top: 10px;">
+                            <p><strong>Student:</strong> "Bonjour, Monsieur Britt!"</p>
+                            <p><strong>Teacher:</strong> "Bonjour! Comment allez-vous?"</p>
+                            <p><strong>Student:</strong> "Je vais bien, merci. Et vous?"</p>
+                            <p><strong>Teacher:</strong> "Très bien, merci!"</p>
+                        </div>
+                    </div>
+
+                    <div class="teaching-subsection">
+                        <h4>Conversation 2: With a Friend (INFORMAL)</h4>
+                        <div style="background: #fef3c7; padding: 15px; border-radius: 10px; margin-top: 10px;">
+                            <p><strong>You:</strong> "Salut!"</p>
+                            <p><strong>Friend:</strong> "Salut! Ça va?"</p>
+                            <p><strong>You:</strong> "Oui, ça va bien! Et toi?"</p>
+                            <p><strong>Friend:</strong> "Super! À plus!"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teaching-section">
+                    <h3>⚠️ Common Mistakes</h3>
+                    
+                    <div style="display: grid; gap: 10px;">
+                        <div style="background: #fed7d7; padding: 12px; border-radius: 8px;">
+                            <strong>❌ "Salut, Monsieur Britt!"</strong>
+                            <p style="font-size: 0.9em;">Too informal for a teacher!</p>
+                        </div>
+                        <div style="background: #c6f6d5; padding: 12px; border-radius: 8px;">
+                            <strong>✅ "Bonjour, Monsieur Britt!"</strong>
+                            <p style="font-size: 0.9em;">Respectful and correct!</p>
+                        </div>
+                        <div style="background: #fed7d7; padding: 12px; border-radius: 8px;">
+                            <strong>❌ "Comment allez-vous, Sophie?"</strong>
+                            <p style="font-size: 0.9em;">Too formal for a classmate - sounds weird!</p>
+                        </div>
+                        <div style="background: #c6f6d5; padding: 12px; border-radius: 8px;">
+                            <strong>✅ "Ça va, Sophie?"</strong>
+                            <p style="font-size: 0.9em;">Natural and friendly!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #e6fffa; border: 3px solid #38b2ac; padding: 20px; border-radius: 12px; margin-top: 20px; text-align: center;">
+                    <h4 style="color: #234e52;">💡 La Règle de Monsieur Britt</h4>
+                    <p style="font-size: 1.2em; color: #234e52; margin: 10px 0;"><strong>When in doubt, use FORMAL!</strong></p>
+                    <p style="color: #234e52;">It's better to be too polite than too casual. In class, ALWAYS use "vous" with me!</p>
+                </div>
+
+                <div class="btn-controls" style="margin-top: 20px;">
+                    <button class="btn btn-accent" onclick="completeSection('lecon'); showSection('flashcards');">✓ Leçon terminée - Continue to Activities →</button>
+                </div>
+            </div>
+
+            <!-- FLASHCARDS -->
+            <div id="flashcards" class="section">
+                <div class="section-header"><h2>🎴 Flashcards</h2><p>10 cartes - Cliquez pour révéler</p></div>
+                <div class="flashcard-container">
+                    <div class="flashcard-counter">Carte <span id="cardNum">1</span> / 10</div>
+                    <div class="flashcard" onclick="revealAnswer()">
+                        <div class="word" id="cardFront">Bonjour</div>
+                        <div class="hint">👆 Cliquez pour voir</div>
+                    </div>
+                    <div id="answerBox" class="answer-box" style="display: none;"><span id="cardAnswer">Hello</span></div>
+                    <div class="btn-controls">
+                        <button class="btn btn-primary" onclick="prevCard()">←</button>
+                        <button class="btn btn-success" onclick="nextCard()">→</button>
+                        <button class="btn btn-light" onclick="shuffleFlashcards()">🔀</button>
+                    </div>
+                    <div style="text-align: center; margin-top: 18px;">
+                        <button class="btn btn-accent" onclick="completeSection('flashcards'); showSection('defEN');">✓ Continuer →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEFINITIONS EN -->
+            <div id="defEN" class="section">
+                <div class="section-header"><h2>📖 Définitions (English)</h2><p>Match French words with English definitions</p></div>
+                <div class="matching-grid">
+                    <div class="match-column"><h4>🇫🇷 Mot</h4><div id="defENWordsColumn"></div></div>
+                    <div class="match-column"><h4>📝 English Definition</h4><div id="defENMeaningsColumn"></div></div>
+                </div>
+                <div style="text-align: center; margin-top: 18px;">
+                    <div class="score-display">Score: <span class="big" id="defENScore">0</span> / 8</div>
+                    <div style="margin-top: 12px;">
+                        <button class="btn btn-light" onclick="resetDefEN()">🔄</button>
+                        <button class="btn btn-accent" id="defENContinue" onclick="completeSection('defEN'); showSection('defFR');" style="display: none;">✓ Continuer →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEFINITIONS FR -->
+            <div id="defFR" class="section">
+                <div class="section-header"><h2>🇫🇷 Définitions (Français)</h2><p>Match French words with French definitions</p></div>
+                <div class="matching-grid">
+                    <div class="match-column"><h4>🇫🇷 Mot</h4><div id="defFRWordsColumn"></div></div>
+                    <div class="match-column"><h4>🇫🇷 Définition</h4><div id="defFRMeaningsColumn"></div></div>
+                </div>
+                <div style="text-align: center; margin-top: 18px;">
+                    <div class="score-display">Score: <span class="big" id="defFRScore">0</span> / 8</div>
+                    <div style="margin-top: 12px;">
+                        <button class="btn btn-light" onclick="resetDefFR()">🔄</button>
+                        <button class="btn btn-accent" id="defFRContinue" onclick="completeSection('defFR'); showSection('phrases');" style="display: none;">✓ Continuer →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHRASES -->
+            <div id="phrases" class="section">
+                <div class="section-header"><h2>📝 Construction de phrases</h2><p>10 phrases - Put words in order</p></div>
+                <div style="margin-bottom: 12px;"><h4 style="color: var(--primary);">Phrase <span id="phraseNum">1</span> / 10</h4><p id="phraseHint" style="color: #666;"></p></div>
+                <div class="sentence-area">
+                    <p style="font-weight: bold; margin-bottom: 8px;">👇 Ta phrase:</p>
+                    <div class="sentence-target" id="sentenceTarget"></div>
+                    <p style="font-weight: bold; margin-bottom: 8px;">📦 Mots:</p>
+                    <div class="word-bank" id="wordBank"></div>
+                </div>
+                <div class="btn-controls">
+                    <button class="btn btn-success" onclick="checkPhrase()">✓ Vérifier</button>
+                    <button class="btn btn-accent" onclick="clearPhrase()">🗑️</button>
+                    <button class="btn btn-primary" onclick="nextPhrase()">→</button>
+                </div>
+                <div id="phraseFeedback" style="text-align: center; margin-top: 12px;"></div>
+                <div style="text-align: center; margin-top: 12px;"><div class="score-display">Correctes: <span class="big" id="phraseScore">0</span> / 10</div></div>
+            </div>
+
+            <!-- SPELLING -->
+            <div id="spelling" class="section">
+                <div class="section-header"><h2>🔤 Orthographe</h2><p>Type the French spelling (7/10 to pass)</p></div>
+                <div class="spelling-grid" id="spellingArea"></div>
+                <div style="text-align: center; margin-top: 18px;">
+                    <button class="btn btn-success" onclick="checkAllSpelling()">✓ Vérifier tout</button>
+                    <div class="score-display" style="margin-top: 12px;">Score: <span class="big" id="spellingScore">0</span> / 10</div>
+                </div>
+            </div>
+
+            <!-- GRAMMAIRE (EXPANDED) -->
+            <div id="grammaire" class="section">
+                <div class="section-header"><h2>📚 Grammaire: Formel vs Informel</h2><p>Master the difference between formal and informal French</p></div>
+                
+                <div class="grammar-section">
+                    <h3>🎯 Part 1: The Big Idea</h3>
+                    <p>In French, we change our words depending on WHO we're talking to. This is called <strong>register</strong> (le registre).</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;">
+                        <div style="background: #bee3f8; padding: 15px; border-radius: 12px; text-align: center;">
+                            <h4 style="color: var(--primary);">👔 FORMEL (Formal)</h4>
+                            <p style="font-size: 1.5em; margin: 10px 0;">VOUS</p>
+                            <p style="font-size: 0.9em;">Use with:</p>
+                            <ul style="text-align: left; margin: 8px 0 0 25px; font-size: 0.9em;">
+                                <li>Teachers (Monsieur Britt!)</li>
+                                <li>Adults you don't know</li>
+                                <li>In stores and restaurants</li>
+                                <li>Anyone older than you</li>
+                                <li>Your boss or principal</li>
+                            </ul>
+                        </div>
+                        <div style="background: #fef3c7; padding: 15px; border-radius: 12px; text-align: center;">
+                            <h4 style="color: #92400e;">👕 INFORMEL (Informal)</h4>
+                            <p style="font-size: 1.5em; margin: 10px 0;">TU</p>
+                            <p style="font-size: 0.9em;">Use with:</p>
+                            <ul style="text-align: left; margin: 8px 0 0 25px; font-size: 0.9em;">
+                                <li>Friends your age</li>
+                                <li>Family members</li>
+                                <li>Classmates</li>
+                                <li>Pets! 🐕</li>
+                                <li>Young children</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grammar-section">
+                    <h3>📊 Part 2: Complete Comparison Table</h3>
+                    <table class="grammar-table">
+                        <thead><tr><th>English</th><th>Formal 👔 (vous)</th><th>Informal 👕 (tu)</th></tr></thead>
+                        <tbody>
+                            <tr><td>Hello</td><td class="formal">Bonjour</td><td class="informal">Salut!</td></tr>
+                            <tr><td>How are you?</td><td class="formal">Comment allez-vous?</td><td class="informal">Ça va? / Comment vas-tu?</td></tr>
+                            <tr><td>I'm fine</td><td class="formal">Je vais bien, merci</td><td class="informal">Ça va bien!</td></tr>
+                            <tr><td>And you?</td><td class="formal">Et vous?</td><td class="informal">Et toi?</td></tr>
+                            <tr><td>Please</td><td class="formal">S'il vous plaît</td><td class="informal">S'il te plaît</td></tr>
+                            <tr><td>Excuse me</td><td class="formal">Excusez-moi</td><td class="informal">Excuse-moi</td></tr>
+                            <tr><td>Goodbye</td><td class="formal">Au revoir</td><td class="informal">Salut! / À plus! / Ciao!</td></tr>
+                            <tr><td>See you later</td><td class="formal">À bientôt</td><td class="informal">À plus! / À toute!</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grammar-section">
+                    <h3>🔑 Part 3: VOUS vs TU Explained</h3>
+                    <p>The main difference is which word you use for "you":</p>
+                    <div class="grammar-example">
+                        <div class="french">VOUS = formal, respectful, OR plural (more than one person)</div>
+                        <div class="english">"Comment allez-VOUS?" = How are YOU? (to teacher/adult OR to a group)</div>
+                    </div>
+                    <div class="grammar-example">
+                        <div class="french">TU = informal, friendly, singular (one friend)</div>
+                        <div class="english">"Comment vas-TU?" = How are YOU? (to a friend)</div>
+                    </div>
+                    
+                    <div class="grammar-tip">
+                        <h4>💡 Important!</h4>
+                        <p>"Vous" has TWO uses:</p>
+                        <ol style="margin-left: 20px;">
+                            <li><strong>Formal singular:</strong> One person you respect → "Comment allez-vous, Monsieur?"</li>
+                            <li><strong>Plural:</strong> More than one person (any formality) → "Comment allez-vous?" (to a group of friends OR adults)</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="grammar-section">
+                    <h3>💬 Part 4: Example Conversations</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div style="background: #bee3f8; padding: 15px; border-radius: 10px;">
+                            <h4 style="color: var(--primary);">👔 With Monsieur Britt:</h4>
+                            <p style="font-size: 0.9em; margin-top: 8px; line-height: 1.8;">
+                                <strong>You:</strong> "Bonjour, Monsieur Britt!"<br>
+                                <strong>Teacher:</strong> "Bonjour! Comment allez-vous?"<br>
+                                <strong>You:</strong> "Je vais bien, merci. Et vous?"<br>
+                                <strong>Teacher:</strong> "Très bien, merci!"<br>
+                                <strong>You:</strong> "Au revoir, Monsieur Britt!"
+                            </p>
+                        </div>
+                        <div style="background: #fef3c7; padding: 15px; border-radius: 10px;">
+                            <h4 style="color: #92400e;">👕 With a classmate:</h4>
+                            <p style="font-size: 0.9em; margin-top: 8px; line-height: 1.8;">
+                                <strong>You:</strong> "Salut Sophie!"<br>
+                                <strong>Friend:</strong> "Salut! Ça va?"<br>
+                                <strong>You:</strong> "Oui, ça va bien! Et toi?"<br>
+                                <strong>Friend:</strong> "Super!"<br>
+                                <strong>You:</strong> "À plus!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grammar-section">
+                    <h3>⚠️ Part 5: Common Mistakes to Avoid</h3>
+                    <div style="display: grid; gap: 10px;">
+                        <div style="background: #fed7d7; padding: 12px; border-radius: 8px;">
+                            <strong>❌ WRONG:</strong> "Salut, Monsieur Britt! Ça va?"
+                            <p style="font-size: 0.9em; color: #666;">Too informal for a teacher!</p>
+                        </div>
+                        <div style="background: #c6f6d5; padding: 12px; border-radius: 8px;">
+                            <strong>✅ RIGHT:</strong> "Bonjour, Monsieur Britt! Comment allez-vous?"
+                            <p style="font-size: 0.9em; color: #666;">Respectful and appropriate!</p>
+                        </div>
+                        <div style="background: #fed7d7; padding: 12px; border-radius: 8px;">
+                            <strong>❌ WRONG:</strong> "Comment allez-vous, Sophie?" (to your friend)
+                            <p style="font-size: 0.9em; color: #666;">Too formal for a classmate (sounds weird!)</p>
+                        </div>
+                        <div style="background: #c6f6d5; padding: 12px; border-radius: 8px;">
+                            <strong>✅ RIGHT:</strong> "Ça va, Sophie?"
+                            <p style="font-size: 0.9em; color: #666;">Natural and friendly!</p>
+                        </div>
+                        <div style="background: #fed7d7; padding: 12px; border-radius: 8px;">
+                            <strong>❌ WRONG:</strong> "Ciao, Madame!" (to a store clerk)
+                            <p style="font-size: 0.9em; color: #666;">Too informal and casual!</p>
+                        </div>
+                        <div style="background: #c6f6d5; padding: 12px; border-radius: 8px;">
+                            <strong>✅ RIGHT:</strong> "Au revoir, Madame!"
+                            <p style="font-size: 0.9em; color: #666;">Polite and appropriate!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grammar-section">
+                    <h3>🧠 Part 6: Quick Quiz</h3>
+                    <p style="margin-bottom: 15px;">Test your understanding! Click the correct answer.</p>
+                    
+                    <div class="grammar-quiz">
+                        <div class="grammar-quiz-item" id="gq1">
+                            <p>1. You're greeting your teacher. Which do you use?</p>
+                            <div class="grammar-quiz-options">
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(1, false, this)">Salut!</div>
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(1, true, this)">Bonjour!</div>
+                            </div>
+                        </div>
+                        <div class="grammar-quiz-item" id="gq2">
+                            <p>2. Asking your friend how they are:</p>
+                            <div class="grammar-quiz-options">
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(2, true, this)">Ça va?</div>
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(2, false, this)">Comment allez-vous?</div>
+                            </div>
+                        </div>
+                        <div class="grammar-quiz-item" id="gq3">
+                            <p>3. "S'il vous plaît" is:</p>
+                            <div class="grammar-quiz-options">
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(3, true, this)">Formal</div>
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(3, false, this)">Informal</div>
+                            </div>
+                        </div>
+                        <div class="grammar-quiz-item" id="gq4">
+                            <p>4. You use "TU" with:</p>
+                            <div class="grammar-quiz-options">
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(4, false, this)">Your principal</div>
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(4, true, this)">Your pet dog</div>
+                            </div>
+                        </div>
+                        <div class="grammar-quiz-item" id="gq5">
+                            <p>5. When in doubt, you should use:</p>
+                            <div class="grammar-quiz-options">
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(5, true, this)">FORMAL (vous)</div>
+                                <div class="grammar-quiz-option" onclick="checkGrammarQuiz(5, false, this)">INFORMAL (tu)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="grammarQuizResult" style="text-align: center; margin-top: 15px;"></div>
+                </div>
+
+                <div class="grammar-tip" style="background: #e6fffa; border-color: #38b2ac;">
+                    <h4>💡 La Règle de Monsieur Britt</h4>
+                    <p style="font-size: 1.1em;"><strong>When in doubt, use FORMAL!</strong></p>
+                    <p style="font-size: 0.95em; margin-top: 8px;">It's better to be too polite than too casual. You can always switch to informal later if someone tells you it's okay. But being too casual with an adult can be disrespectful!</p>
+                    <p style="font-size: 0.95em; margin-top: 8px; color: var(--danger);"><strong>In class: ALWAYS use "vous" with me!</strong></p>
+                </div>
+
+                <div style="text-align: center; margin-top: 18px;">
+                    <button class="btn btn-accent" onclick="completeSection('grammaire'); showSection('lecture');">✓ J'ai compris! Continuer →</button>
+                </div>
+            </div>
+
+            <!-- LECTURE (Reading Comprehension) -->
+            <div id="lecture" class="section">
+                <div class="section-header"><h2>📖 Lecture: Reading Comprehension</h2><p>Read the story and answer 5 questions (4/5 to pass)</p></div>
+                
+                <div class="story-box">
+                    <h4 style="color: var(--primary); margin-bottom: 12px;">📚 Le premier jour de Marco</h4>
+                    <p style="margin-bottom: 10px;">C'est <span class="highlight">lundi</span> matin. <span class="highlight">Marco</span> arrive à sa nouvelle école. Il est nerveux!</p>
+                    <p style="margin-bottom: 10px;">Dans la classe, le professeur dit: "<span class="highlight">Bonjour</span>, classe! Je m'appelle <span class="highlight">Monsieur Britt</span>."</p>
+                    <p style="margin-bottom: 10px;">Marco lève la main. "Bonjour, Monsieur Britt. <span class="highlight">Comment allez-vous</span>?"</p>
+                    <p style="margin-bottom: 10px;">Le professeur sourit. "<span class="highlight">Je vais bien</span>, <span class="highlight">merci</span>! Et toi, comment t'appelles-tu?"</p>
+                    <p style="margin-bottom: 10px;">"Je m'appelle Marco," dit-il.</p>
+                    <p style="margin-bottom: 10px;">Une fille à côté de Marco dit: "<span class="highlight">Salut</span>! Je m'appelle <span class="highlight">Sophie</span>. <span class="highlight">Ça va</span>?"</p>
+                    <p style="margin-bottom: 10px;">Marco répond: "Oui, ça va! Merci!"</p>
+                    <p>À la fin de la journée, Marco dit: "<span class="highlight">Au revoir</span>, Monsieur Britt! <span class="highlight">À demain</span>!"</p>
+                </div>
+
+                <div class="questions-box">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;">❓ Questions</h4>
+                    
+                    <div class="question-item">
+                        <label>1. Quel jour est-ce? (What day is it?)</label>
+                        <input type="text" id="lect1" class="question-input" placeholder="C'est...">
+                    </div>
+                    
+                    <div class="question-item">
+                        <label>2. Comment s'appelle le professeur? (What is the teacher's name?)</label>
+                        <input type="text" id="lect2" class="question-input" placeholder="Il s'appelle...">
+                    </div>
+                    
+                    <div class="question-item">
+                        <label>3. Sophie uses formal or informal French with Marco?</label>
+                        <input type="text" id="lect3" class="question-input" placeholder="She uses...">
+                    </div>
+                    
+                    <div class="question-item">
+                        <label>4. Comment s'appelle la fille? (What is the girl's name?)</label>
+                        <input type="text" id="lect4" class="question-input" placeholder="Elle s'appelle...">
+                    </div>
+                    
+                    <div class="question-item">
+                        <label>5. What does Marco say at the end of the day? (in French)</label>
+                        <input type="text" id="lect5" class="question-input" placeholder="Il dit...">
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button class="btn btn-success" onclick="checkLecture()">✓ Vérifier</button>
+                    </div>
+                    <div id="lectureFeedback" style="margin-top: 12px;"></div>
+                </div>
+            </div>
+
+            <!-- CRÉATION -->
+            <div id="creation" class="section">
+                <div class="section-header"><h2>✍️ Création: Write Your Own</h2><p>Create your own French sentences and dialogues</p></div>
+                
+                <div class="creation-prompt">
+                    <h4>📝 Task 1: Write a greeting</h4>
+                    <p>Write how you would greet Monsieur Britt in the morning (use FORMAL French):</p>
+                </div>
+                <textarea class="creation-textarea" id="creation1" placeholder="Write your formal greeting here..."></textarea>
+
+                <div class="creation-prompt">
+                    <h4>📝 Task 2: Write an informal exchange</h4>
+                    <p>Write a short conversation (2-3 lines) between you and a friend using INFORMAL French:</p>
+                </div>
+                <textarea class="creation-textarea" id="creation2" placeholder="Write your informal conversation here..."></textarea>
+
+                <div class="creation-prompt">
+                    <h4>📝 Task 3: Goodbye messages</h4>
+                    <p>Write TWO different ways to say goodbye - one formal and one informal:</p>
+                </div>
+                <textarea class="creation-textarea" id="creation3" placeholder="Formal: ...&#10;Informal: ..."></textarea>
+
+                <div style="text-align: center; margin-top: 18px;">
+                    <button class="btn btn-accent" onclick="completeSection('creation'); showSection('dessin');">✓ Continuer →</button>
+                </div>
+            </div>
+
+            <!-- DESSIN (OPTIONAL - 5 drawings) -->
+            <div id="dessin" class="section">
+                <div class="section-header">
+                    <h2>🎨 Dessin</h2>
+                    <p>Draw 5 pictures to practice vocabulary</p>
+                    <div class="optional-badge">⭐ OPTIONAL BONUS</div>
+                </div>
+                <div class="drawing-container">
+                    <div class="drawing-word">Dessine: "<span id="drawWord">un chat</span>"</div>
+                    <div class="drawing-hint" id="drawHint">Draw: a cat 🐱</div>
+                    <canvas id="drawingCanvas" width="500" height="280"></canvas>
+                    <div class="drawing-tools">
+                        <button class="color-btn active" style="background: #000;" onclick="setColor('#000', this)"></button>
+                        <button class="color-btn" style="background: #e53e3e;" onclick="setColor('#e53e3e', this)"></button>
+                        <button class="color-btn" style="background: #3182ce;" onclick="setColor('#3182ce', this)"></button>
+                        <button class="color-btn" style="background: #38a169;" onclick="setColor('#38a169', this)"></button>
+                        <button class="color-btn" style="background: #ecc94b;" onclick="setColor('#ecc94b', this)"></button>
+                        <button class="color-btn" style="background: #805ad5;" onclick="setColor('#805ad5', this)"></button>
+                        <button class="color-btn" style="background: #ed64a6;" onclick="setColor('#ed64a6', this)"></button>
+                        <button class="color-btn" style="background: #fff; border-color: #999;" onclick="setColor('#ffffff', this)"></button>
+                    </div>
+                    <div class="btn-controls">
+                        <button class="btn btn-light" onclick="clearCanvas()">🗑️ Effacer</button>
+                        <button class="btn btn-primary" onclick="saveDrawing()">💾 Sauvegarder</button>
+                        <button class="btn btn-success" onclick="nextDrawing()">→ Suivant</button>
+                    </div>
+                    <p style="margin-top: 10px; color: #666;">Dessin <span id="drawNum">1</span> / 5</p>
+                    
+                    <div id="drawingGallery" class="drawing-gallery" style="display: none;">
+                        <h4 style="grid-column: 1/-1; color: var(--primary);">📸 Tes dessins:</h4>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 18px;">
+                    <button class="btn btn-accent" onclick="showSection('audio');">Skip or Continue to Audio →</button>
+                </div>
+            </div>
+
+            <!-- AUDIO -->
+            <div id="audio" class="section">
+                <div class="section-header"><h2>🔊 Audio</h2><p>Click to hear pronunciation</p></div>
+                <div style="max-width: 550px; margin: 0 auto;">
+                    <div class="audio-card"><button class="audio-btn" onclick="speak('Bonjour')">🔊</button><div><strong>Bonjour</strong><p style="color: #666; font-size: 0.9em;">Hello</p></div></div>
+                    <div class="audio-card"><button class="audio-btn" onclick="speak('Comment allez-vous?')">🔊</button><div><strong>Comment allez-vous?</strong><p style="color: #666; font-size: 0.9em;">How are you? (formal)</p></div></div>
+                    <div class="audio-card"><button class="audio-btn" onclick="speak('Je vais bien, merci')">🔊</button><div><strong>Je vais bien, merci</strong><p style="color: #666; font-size: 0.9em;">I'm fine, thank you</p></div></div>
+                    <div class="audio-card"><button class="audio-btn" onclick="speak('Sil vous plaît')">🔊</button><div><strong>S'il vous plaît</strong><p style="color: #666; font-size: 0.9em;">Please (formal)</p></div></div>
+                    <div class="audio-card"><button class="audio-btn" onclick="speak('Merci beaucoup')">🔊</button><div><strong>Merci beaucoup</strong><p style="color: #666; font-size: 0.9em;">Thank you very much</p></div></div>
+                    <div class="audio-card"><button class="audio-btn" onclick="speak('Au revoir')">🔊</button><div><strong>Au revoir</strong><p style="color: #666; font-size: 0.9em;">Goodbye</p></div></div>
+                </div>
+                <div style="text-align: center; margin-top: 18px;"><button class="btn btn-accent" onclick="completeSection('audio'); showSection('quiz');">✓ J'ai écouté - Quiz →</button></div>
+            </div>
+
+            <!-- QUIZ -->
+            <div id="quiz" class="section">
+                <div class="section-header"><h2>❓ Quiz (20 questions)</h2><p>Score at least 14/20 to pass</p></div>
+                <div id="quizArea"></div>
+                <div style="text-align: center; margin-top: 18px;">
+                    <div class="score-display">Score: <span class="big" id="quizScore">0</span> / 20</div>
+                    <div id="quizPassMessage" style="margin-top: 12px;"></div>
+                </div>
+            </div>
+
+            <!-- COMPLETE -->
+            <div id="complete" class="section">
+                <div class="section-header"><h2>✅ Résumé</h2><p>Show this to Monsieur Britt!</p></div>
+                <div id="completionArea"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress-bar" id="progressBar">
+        <div class="title">📊 Jour 0 - DEMO</div>
+        <div class="student-name" id="progressName">---</div>
+        <div class="progress-row"><span>👨‍🏫 Leçon</span><span id="progLecon">○</span></div>
+        <div class="progress-row"><span>🎴 Flash</span><span id="progFlash">○</span></div>
+        <div class="progress-row"><span>📖 Déf EN</span><span id="progDefEN">○</span></div>
+        <div class="progress-row"><span>🇫🇷 Déf FR</span><span id="progDefFR">○</span></div>
+        <div class="progress-row"><span>📝 Phrases</span><span id="progPhrase">○</span></div>
+        <div class="progress-row"><span>🔤 Ortho</span><span id="progSpell">○</span></div>
+        <div class="progress-row"><span>📚 Gram</span><span id="progGram">○</span></div>
+        <div class="progress-row"><span>📖 Lecture</span><span id="progLect">○</span></div>
+        <div class="progress-row"><span>✍️ Création</span><span id="progCreation">○</span></div>
+        <div class="progress-row optional"><span>🎨 Dessin ⭐</span><span id="progDraw">○</span></div>
+        <div class="progress-row"><span>🔊 Audio</span><span id="progAudio">○</span></div>
+        <div class="progress-row"><span>❓ Quiz</span><span id="progQuiz">○</span></div>
+        <div class="time-display">⏱️ <span id="timeSpent">0:00</span></div>
+    </div>
+
+    <script>
+        // Student data
+        let studentData = {
+            student1First: '', student1Last: '', student2First: '', student2Last: '',
+            isPair: false, studentClass: '', startTime: null,
+            completed: { lecon: false, flashcards: false, defEN: false, defFR: false, phrases: false, spelling: false, grammaire: false, lecture: false, creation: false, dessin: false, audio: false, quiz: false },
+            required: ['lecon', 'flashcards', 'defEN', 'defFR', 'phrases', 'spelling', 'grammaire', 'lecture', 'creation', 'audio', 'quiz'],
+            optional: ['dessin']
+        };
+
+        function setPairMode(p) {
+            studentData.isPair = p;
+            document.getElementById('soloBtn').classList.toggle('active', !p);
+            document.getElementById('pairBtn').classList.toggle('active', p);
+            document.getElementById('partnerFields').classList.toggle('show', p);
+        }
+
+        function startLesson() {
+            const f = document.getElementById('student1First').value.trim();
+            const l = document.getElementById('student1Last').value.trim();
+            const c = document.getElementById('studentClass').value;
+            if (!f || !l || !c) { document.getElementById('loginError').textContent = 'Remplis tous les champs'; return; }
+            if (studentData.isPair) {
+                const f2 = document.getElementById('student2First').value.trim();
+                const l2 = document.getElementById('student2Last').value.trim();
+                if (!f2 || !l2) { document.getElementById('loginError').textContent = 'Info du partenaire requis'; return; }
+                studentData.student2First = f2; studentData.student2Last = l2;
+            }
+            studentData.student1First = f; studentData.student1Last = l; studentData.studentClass = c;
+            studentData.startTime = new Date();
+            document.getElementById('loginOverlay').style.display = 'none';
+            let name = `${f} ${l.charAt(0)}.`;
+            if (studentData.isPair) name += ` & ${studentData.student2First} ${studentData.student2Last.charAt(0)}.`;
+            document.getElementById('progressName').textContent = name;
+            setInterval(() => {
+                if (!studentData.startTime) return;
+                const e = Math.floor((new Date() - studentData.startTime) / 1000);
+                document.getElementById('timeSpent').textContent = `${Math.floor(e/60)}:${(e%60).toString().padStart(2,'0')}`;
+            }, 1000);
+        }
+
+        function showSection(name) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + name).classList.add('active');
+            if (name === 'defEN') initDefEN();
+            if (name === 'defFR') initDefFR();
+            if (name === 'phrases') loadPhrase();
+            if (name === 'spelling') initSpelling();
+            if (name === 'quiz') initQuiz();
+            if (name === 'dessin') initDrawing();
+            if (name === 'complete') showCompletionScreen();
+        }
+
+        function completeSection(s) {
+            studentData.completed[s] = true;
+            document.getElementById('tab-' + s).classList.add('completed');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const m = { lecon: 'progLecon', flashcards: 'progFlash', defEN: 'progDefEN', defFR: 'progDefFR', phrases: 'progPhrase', spelling: 'progSpell', grammaire: 'progGram', lecture: 'progLect', creation: 'progCreation', dessin: 'progDraw', audio: 'progAudio', quiz: 'progQuiz' };
+            for (let k in m) {
+                const el = document.getElementById(m[k]);
+                if (el) {
+                    el.textContent = studentData.completed[k] ? '✓' : '○';
+                    el.style.color = studentData.completed[k] ? 'var(--success)' : '#999';
+                }
+            }
+        }
+
+        function speak(t) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(t);
+                u.lang = 'fr-FR'; u.rate = 0.85;
+                speechSynthesis.speak(u);
+            }
+        }
+
+        // FLASHCARDS
+        const flashcards = [
+            {fr:"Bonjour",en:"Hello"},{fr:"Au revoir",en:"Goodbye"},{fr:"Merci",en:"Thank you"},
+            {fr:"S'il vous plaît",en:"Please (formal)"},{fr:"Comment allez-vous?",en:"How are you? (formal)"},
+            {fr:"Je vais bien",en:"I'm fine"},{fr:"Excusez-moi",en:"Excuse me (formal)"},
+            {fr:"Salut",en:"Hi/Bye (informal)"},{fr:"À bientôt",en:"See you soon"},{fr:"De rien",en:"You're welcome"}
+        ];
+        let currentCard = 0;
+
+        function loadCard() {
+            document.getElementById('cardNum').textContent = currentCard + 1;
+            document.getElementById('cardFront').textContent = flashcards[currentCard].fr;
+            document.getElementById('cardAnswer').textContent = flashcards[currentCard].en;
+            document.getElementById('answerBox').style.display = 'none';
+        }
+        function revealAnswer() { document.getElementById('answerBox').style.display = 'block'; }
+        function nextCard() { if (currentCard < flashcards.length - 1) { currentCard++; loadCard(); } }
+        function prevCard() { if (currentCard > 0) { currentCard--; loadCard(); } }
+        function shuffleFlashcards() {
+            for (let i = flashcards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+            }
+            currentCard = 0; loadCard();
+        }
+
+        // DEFINITIONS EN
+        const defENPairs = [
+            {word:"Bonjour",def:"A greeting used from morning until evening"},
+            {word:"Bonsoir",def:"A greeting used specifically in the evening"},
+            {word:"Au revoir",def:"What you say when leaving someone"},
+            {word:"S'il vous plaît",def:"A polite way to make a request (formal)"},
+            {word:"Merci beaucoup",def:"Expressing strong gratitude"},
+            {word:"Excusez-moi",def:"Getting attention or apologizing (formal)"},
+            {word:"Comment allez-vous?",def:"Asking about someone's wellbeing (formal)"},
+            {word:"De rien",def:"Response to someone thanking you"}
+        ];
+        let selectedDefENWord = null, defENMatchCount = 0;
+
+        function initDefEN() {
+            defENMatchCount = 0;
+            document.getElementById('defENScore').textContent = '0';
+            document.getElementById('defENContinue').style.display = 'none';
+            selectedDefENWord = null;
+            const sw = [...defENPairs].sort(() => Math.random() - 0.5);
+            const sd = [...defENPairs].sort(() => Math.random() - 0.5);
+            const wc = document.getElementById('defENWordsColumn');
+            const dc = document.getElementById('defENMeaningsColumn');
+            wc.innerHTML = ''; dc.innerHTML = '';
+            sw.forEach(p => {
+                const d = document.createElement('div');
+                d.className = 'match-item'; d.textContent = p.word; d.dataset.word = p.word;
+                d.onclick = () => selectDefENWord(d);
+                wc.appendChild(d);
+            });
+            sd.forEach(p => {
+                const d = document.createElement('div');
+                d.className = 'match-item'; d.style.fontSize = '0.85em';
+                d.textContent = p.def; d.dataset.def = p.def;
+                d.onclick = () => selectDefENMeaning(d);
+                dc.appendChild(d);
+            });
+        }
+
+        function selectDefENWord(el) {
+            if (el.classList.contains('correct')) return;
+            document.querySelectorAll('#defENWordsColumn .match-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedDefENWord = el;
+        }
+
+        function selectDefENMeaning(el) {
+            if (!selectedDefENWord || el.classList.contains('correct')) return;
+            const pair = defENPairs.find(p => p.word === selectedDefENWord.dataset.word);
+            if (pair && pair.def === el.dataset.def) {
+                selectedDefENWord.classList.remove('selected');
+                selectedDefENWord.classList.add('correct');
+                el.classList.add('correct');
+                defENMatchCount++;
+                document.getElementById('defENScore').textContent = defENMatchCount;
+                if (defENMatchCount === 8) document.getElementById('defENContinue').style.display = 'inline-block';
+            } else {
+                el.classList.add('incorrect');
+                setTimeout(() => el.classList.remove('incorrect'), 500);
+            }
+            selectedDefENWord = null;
+        }
+
+        function resetDefEN() { initDefEN(); }
+
+        // DEFINITIONS FR
+        const defFRPairs = [
+            {word:"Bonjour",def:"Une salutation du matin au soir"},
+            {word:"Bonsoir",def:"Une salutation pour le soir"},
+            {word:"Au revoir",def:"On dit ça quand on part"},
+            {word:"S'il vous plaît",def:"Pour demander poliment (formel)"},
+            {word:"Merci beaucoup",def:"Exprimer une grande gratitude"},
+            {word:"Excusez-moi",def:"Pour attirer l'attention (formel)"},
+            {word:"Comment allez-vous?",def:"Demander comment va quelqu'un (formel)"},
+            {word:"De rien",def:"Réponse après 'merci'"}
+        ];
+        let selectedDefFRWord = null, defFRMatchCount = 0;
+
+        function initDefFR() {
+            defFRMatchCount = 0;
+            document.getElementById('defFRScore').textContent = '0';
+            document.getElementById('defFRContinue').style.display = 'none';
+            selectedDefFRWord = null;
+            const sw = [...defFRPairs].sort(() => Math.random() - 0.5);
+            const sd = [...defFRPairs].sort(() => Math.random() - 0.5);
+            const wc = document.getElementById('defFRWordsColumn');
+            const dc = document.getElementById('defFRMeaningsColumn');
+            wc.innerHTML = ''; dc.innerHTML = '';
+            sw.forEach(p => {
+                const d = document.createElement('div');
+                d.className = 'match-item'; d.textContent = p.word; d.dataset.word = p.word;
+                d.onclick = () => selectDefFRWord(d);
+                wc.appendChild(d);
+            });
+            sd.forEach(p => {
+                const d = document.createElement('div');
+                d.className = 'match-item'; d.style.fontSize = '0.85em';
+                d.textContent = p.def; d.dataset.def = p.def;
+                d.onclick = () => selectDefFRMeaning(d);
+                dc.appendChild(d);
+            });
+        }
+
+        function selectDefFRWord(el) {
+            if (el.classList.contains('correct')) return;
+            document.querySelectorAll('#defFRWordsColumn .match-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedDefFRWord = el;
+        }
+
+        function selectDefFRMeaning(el) {
+            if (!selectedDefFRWord || el.classList.contains('correct')) return;
+            const pair = defFRPairs.find(p => p.word === selectedDefFRWord.dataset.word);
+            if (pair && pair.def === el.dataset.def) {
+                selectedDefFRWord.classList.remove('selected');
+                selectedDefFRWord.classList.add('correct');
+                el.classList.add('correct');
+                defFRMatchCount++;
+                document.getElementById('defFRScore').textContent = defFRMatchCount;
+                if (defFRMatchCount === 8) document.getElementById('defFRContinue').style.display = 'inline-block';
+            } else {
+                el.classList.add('incorrect');
+                setTimeout(() => el.classList.remove('incorrect'), 500);
+            }
+            selectedDefFRWord = null;
+        }
+
+        function resetDefFR() { initDefFR(); }
+
+        // PHRASES
+        const phrases = [
+            {hint:"Hello, how are you? (formal)",words:["Bonjour",",","comment","allez-vous","?"],answer:"Bonjour,commentallez-vous?"},
+            {hint:"Hi! How's it going?",words:["Salut","!","Ça","va","?"],answer:"Salut!Çava?"},
+            {hint:"I'm fine, thank you",words:["Je","vais","bien",",","merci"],answer:"Jevaisbien,merci"},
+            {hint:"Please (formal)",words:["S'il","vous","plaît"],answer:"S'ilvousplaît"},
+            {hint:"Thank you very much!",words:["Merci","beaucoup","!"],answer:"Mercibeaucoup!"},
+            {hint:"Excuse me (formal)",words:["Excusez","-","moi"],answer:"Excusez-moi"},
+            {hint:"Goodbye, see you soon!",words:["Au","revoir",",","à","bientôt","!"],answer:"Aurevoir,àbientôt!"},
+            {hint:"You're welcome",words:["De","rien","!"],answer:"Derien!"},
+            {hint:"Good evening!",words:["Bonsoir","!"],answer:"Bonsoir!"},
+            {hint:"See you tomorrow!",words:["À","demain","!"],answer:"Àdemain!"}
+        ];
+        let currentPhrase = 0, phraseScore = 0, placedWords = [];
+
+        function loadPhrase() {
+            if (currentPhrase >= phrases.length) { completeSection('phrases'); return; }
+            const p = phrases[currentPhrase];
+            document.getElementById('phraseNum').textContent = currentPhrase + 1;
+            document.getElementById('phraseHint').textContent = `Translate: "${p.hint}"`;
+            document.getElementById('sentenceTarget').innerHTML = '';
+            document.getElementById('sentenceTarget').classList.remove('correct', 'incorrect');
+            document.getElementById('phraseFeedback').innerHTML = '';
+            placedWords = [];
+            const shuffled = [...p.words].sort(() => Math.random() - 0.5);
+            const bank = document.getElementById('wordBank');
+            bank.innerHTML = '';
+            shuffled.forEach(w => {
+                const t = document.createElement('div');
+                t.className = 'word-tile'; t.textContent = w;
+                t.onclick = () => addWord(t, w);
+                bank.appendChild(t);
+            });
+        }
+
+        function addWord(tile, word) {
+            if (tile.classList.contains('placed')) return;
+            tile.classList.add('placed');
+            placedWords.push({word, tile});
+            const target = document.getElementById('sentenceTarget');
+            const p = document.createElement('div');
+            p.className = 'word-tile in-target'; p.textContent = word;
+            p.onclick = () => {
+                p.remove();
+                tile.classList.remove('placed');
+                placedWords = placedWords.filter(x => x.tile !== tile);
+            };
+            target.appendChild(p);
+        }
+
+        function clearPhrase() {
+            document.querySelectorAll('.word-tile').forEach(t => t.classList.remove('placed'));
+            document.getElementById('sentenceTarget').innerHTML = '';
+            document.getElementById('sentenceTarget').classList.remove('correct','incorrect');
+            placedWords = [];
+            document.getElementById('phraseFeedback').innerHTML = '';
+        }
+
+        function checkPhrase() {
+            const ans = placedWords.map(p => p.word).join('');
+            const target = document.getElementById('sentenceTarget');
+            if (ans === phrases[currentPhrase].answer) {
+                target.classList.add('correct');
+                phraseScore++;
+                document.getElementById('phraseScore').textContent = phraseScore;
+                document.getElementById('phraseFeedback').innerHTML = '<div style="background:#c6f6d5;color:var(--success);padding:12px;border-radius:8px;">✅ Excellent!</div>';
+            } else {
+                target.classList.add('incorrect');
+                document.getElementById('phraseFeedback').innerHTML = '<div style="background:#fed7d7;color:var(--danger);padding:12px;border-radius:8px;">❌ Essaie encore!</div>';
+            }
+        }
+
+        function nextPhrase() {
+            currentPhrase++;
+            if (currentPhrase >= phrases.length) {
+                completeSection('phrases');
+                document.getElementById('phraseFeedback').innerHTML = '<div style="background:#c6f6d5;padding:15px;border-radius:8px;">🎉 Terminé!</div>';
+                setTimeout(() => showSection('spelling'), 1200);
+            } else {
+                loadPhrase();
+            }
+        }
+
+        // SPELLING
+        const spellingWords = [
+            {en:"Hello",fr:"bonjour"},{en:"Goodbye",fr:"au revoir"},{en:"Thank you",fr:"merci"},
+            {en:"Please (formal)",fr:"s'il vous plaît"},{en:"Excuse me",fr:"excusez-moi"},
+            {en:"Sorry",fr:"pardon"},{en:"Good evening",fr:"bonsoir"},{en:"Welcome",fr:"bienvenue"},
+            {en:"See you soon",fr:"à bientôt"},{en:"You're welcome",fr:"de rien"}
+        ];
+
+        function initSpelling() {
+            const area = document.getElementById('spellingArea');
+            area.innerHTML = '';
+            spellingWords.forEach((w, i) => {
+                const card = document.createElement('div');
+                card.className = 'spelling-card';
+                card.innerHTML = `<div class="english">${i+1}. ${w.en}</div><input type="text" class="spelling-input" id="spell${i}" placeholder="en français...">`;
+                area.appendChild(card);
+            });
+        }
+
+        function checkAllSpelling() {
+            let correct = 0;
+            spellingWords.forEach((w, i) => {
+                const inp = document.getElementById(`spell${i}`);
+                const ok = inp.value.trim().toLowerCase() === w.fr.toLowerCase();
+                inp.classList.remove('correct','incorrect');
+                inp.classList.add(ok ? 'correct' : 'incorrect');
+                if (ok) correct++;
+            });
+            document.getElementById('spellingScore').textContent = correct;
+            if (correct >= 7) {
+                completeSection('spelling');
+                setTimeout(() => showSection('grammaire'), 1200);
+            }
+        }
+
+        // GRAMMAR QUIZ
+        let grammarQuizScore = 0;
+        function checkGrammarQuiz(qNum, isCorrect, el) {
+            const parent = el.parentElement;
+            if (parent.dataset.answered) return;
+            parent.dataset.answered = 'true';
+            parent.querySelectorAll('.grammar-quiz-option').forEach(o => {
+                o.style.pointerEvents = 'none';
+            });
+            if (isCorrect) {
+                el.classList.add('correct');
+                grammarQuizScore++;
+            } else {
+                el.classList.add('incorrect');
+                parent.querySelectorAll('.grammar-quiz-option').forEach(o => {
+                    if (!o.classList.contains('incorrect')) o.classList.add('correct');
+                });
+            }
+            if (document.querySelectorAll('.grammar-quiz-item[data-answered]').length === 5) {
+                document.getElementById('grammarQuizResult').innerHTML = `<div class="score-display">Grammar Quiz: ${grammarQuizScore}/5</div>`;
+            }
+        }
+
+        // LECTURE
+        function checkLecture() {
+            const ans = {
+                lect1: ['lundi'],
+                lect2: ['monsieur britt', 'britt', 'm. britt'],
+                lect3: ['informal', 'informel', 'informelle'],
+                lect4: ['sophie'],
+                lect5: ['au revoir', 'à demain', 'au revoir à demain']
+            };
+            let correct = 0;
+            Object.keys(ans).forEach(id => {
+                const inp = document.getElementById(id);
+                const val = inp.value.trim().toLowerCase();
+                const ok = ans[id].some(a => val.includes(a));
+                inp.classList.remove('correct','incorrect');
+                inp.classList.add(ok ? 'correct' : 'incorrect');
+                if (ok) correct++;
+            });
+            const fb = document.getElementById('lectureFeedback');
+            if (correct >= 4) {
+                fb.innerHTML = `<div style="background:#c6f6d5;color:var(--success);padding:15px;border-radius:8px;">🎉 Excellent! ${correct}/5<br><button class="btn btn-accent" style="margin-top:10px;" onclick="completeSection('lecture'); showSection('creation');">Continuer →</button></div>`;
+            } else {
+                fb.innerHTML = `<div style="background:#fef3c7;color:#92400e;padding:15px;border-radius:8px;">📚 Tu as ${correct}/5. Il faut 4/5 pour continuer. Réessaie!</div>`;
+            }
+        }
+
+        // DRAWING
+        const drawingWords = [
+            {word:"un chat",hint:"a cat 🐱"},
+            {word:"une maison",hint:"a house 🏠"},
+            {word:"un soleil",hint:"a sun ☀️"},
+            {word:"une fleur",hint:"a flower 🌸"},
+            {word:"un arbre",hint:"a tree 🌳"}
+        ];
+        let currentDrawing = 0, canvas, ctx, isDrawing = false, currentColor = '#000';
+        let savedDrawings = [];
+
+        function initDrawing() {
+            canvas = document.getElementById('drawingCanvas');
+            ctx = canvas.getContext('2d');
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.lineWidth = 4; ctx.strokeStyle = currentColor;
+            
+            canvas.onmousedown = e => { isDrawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); };
+            canvas.onmousemove = e => { if (isDrawing) { ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } };
+            canvas.onmouseup = canvas.onmouseout = () => isDrawing = false;
+            
+            canvas.ontouchstart = e => {
+                e.preventDefault(); isDrawing = true;
+                const r = canvas.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+            };
+            canvas.ontouchmove = e => {
+                e.preventDefault();
+                if (isDrawing) {
+                    const r = canvas.getBoundingClientRect();
+                    ctx.lineTo(e.touches[0].clientX - r.left, e.touches[0].clientY - r.top);
+                    ctx.stroke();
+                }
+            };
+            canvas.ontouchend = () => isDrawing = false;
+            
+            loadDrawingWord();
+        }
+
+        function loadDrawingWord() {
+            const w = drawingWords[currentDrawing];
+            document.getElementById('drawWord').textContent = w.word;
+            document.getElementById('drawHint').textContent = `Draw: ${w.hint}`;
+            document.getElementById('drawNum').textContent = currentDrawing + 1;
+            clearCanvas();
+        }
+
+        function setColor(c, btn) {
+            currentColor = c;
+            ctx.strokeStyle = c;
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function clearCanvas() {
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function saveDrawing() {
+            const dataUrl = canvas.toDataURL();
+            savedDrawings.push({word: drawingWords[currentDrawing].word, img: dataUrl});
+            updateGallery();
+        }
+
+        function updateGallery() {
+            const gallery = document.getElementById('drawingGallery');
+            if (savedDrawings.length > 0) {
+                gallery.style.display = 'grid';
+                gallery.innerHTML = '<h4 style="grid-column: 1/-1; color: var(--primary);">📸 Tes dessins:</h4>';
+                savedDrawings.forEach((d, i) => {
+                    const thumb = document.createElement('div');
+                    thumb.className = 'drawing-thumb';
+                    thumb.innerHTML = `<img src="${d.img}" alt="${d.word}"><p>${d.word}</p>`;
+                    gallery.appendChild(thumb);
+                });
+            }
+        }
+
+        function nextDrawing() {
+            currentDrawing++;
+            if (currentDrawing >= drawingWords.length) {
+                completeSection('dessin');
+                currentDrawing = 0;
+                showSection('audio');
+            } else {
+                loadDrawingWord();
+            }
+        }
+
+        // QUIZ
+        const quizQuestions = [
+            {q:"What is 'Hello' in French?",opts:["Salut","Bonjour","Au revoir","Merci"],correct:1},
+            {q:"Which is FORMAL?",opts:["Ça va?","Salut!","Comment allez-vous?","À plus!"],correct:2},
+            {q:"'Merci beaucoup' means:",opts:["You're welcome","Thank you very much","Please","Excuse me"],correct:1},
+            {q:"How do you say 'Goodbye'?",opts:["Bonjour","Bonsoir","Au revoir","Merci"],correct:2},
+            {q:"'S'il vous plaît' is:",opts:["Formal please","Informal please","Thank you","Sorry"],correct:0},
+            {q:"Que veut dire 'Hello'?",opts:["Au revoir","Bonjour","Merci","Pardon"],correct:1},
+            {q:"Comment dit-on 'Goodbye'?",opts:["Bonjour","Au revoir","Salut","Merci"],correct:1},
+            {q:"'De rien' means:",opts:["Thank you","Please","You're welcome","Hello"],correct:2},
+            {q:"Quel mot est formel?",opts:["Salut","Ça va","Comment allez-vous","À plus"],correct:2},
+            {q:"Comment dit-on 'Thank you'?",opts:["Pardon","De rien","S'il vous plaît","Merci"],correct:3},
+            {q:"Which means 'See you soon'?",opts:["À demain","À bientôt","Bonne nuit","Salut"],correct:1},
+            {q:"'Excusez-moi' is:",opts:["Informal","Formal","Rude","Slang"],correct:1},
+            {q:"What is 'You're welcome'?",opts:["Merci","S'il vous plaît","De rien","Pardon"],correct:2},
+            {q:"Use 'vous' with:",opts:["Friends","Pets","Teachers","Classmates"],correct:2},
+            {q:"Which greeting is for evening?",opts:["Bonjour","Bonsoir","Salut","Au revoir"],correct:1},
+            {q:"Que veut dire 'Please'?",opts:["Merci","S'il vous plaît","Pardon","De rien"],correct:1},
+            {q:"'Tu' is used with:",opts:["Teachers","Strangers","Friends","Adults"],correct:2},
+            {q:"Comment dit-on 'Sorry'?",opts:["Merci","Bonjour","Pardon","Salut"],correct:2},
+            {q:"'Je vais bien' means:",opts:["I'm sorry","I'm fine","I'm tired","I'm hungry"],correct:1},
+            {q:"Quel mot est informel?",opts:["Comment allez-vous","S'il vous plaît","Salut","Excusez-moi"],correct:2}
+        ];
+        let quizScore = 0, quizAnswered = 0;
+
+        function initQuiz() {
+            quizScore = 0; quizAnswered = 0;
+            document.getElementById('quizScore').textContent = '0';
+            document.getElementById('quizPassMessage').innerHTML = '';
+            const area = document.getElementById('quizArea');
+            area.innerHTML = '';
+            quizQuestions.forEach((q, i) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-question';
+                div.innerHTML = `<p>${i+1}. ${q.q}</p><div class="quiz-options">${q.opts.map((o,j) => `<div class="quiz-option" onclick="checkQuiz(this,${i},${j},${q.correct})">${o}</div>`).join('')}</div>`;
+                area.appendChild(div);
+            });
+        }
+
+        function checkQuiz(el, qi, sel, cor) {
+            const parent = el.parentElement;
+            if (parent.dataset.answered) return;
+            parent.dataset.answered = 'true';
+            parent.querySelectorAll('.quiz-option').forEach((o,i) => {
+                o.classList.add('disabled');
+                if (i === cor) o.classList.add('correct');
+                else if (i === sel) o.classList.add('incorrect');
+            });
+            if (sel === cor) quizScore++;
+            quizAnswered++;
+            document.getElementById('quizScore').textContent = quizScore;
+            
+            if (quizAnswered === 20) {
+                if (quizScore >= 14) {
+                    completeSection('quiz');
+                    document.getElementById('quizPassMessage').innerHTML = `<div style="background:#c6f6d5;color:var(--success);padding:18px;border-radius:10px;">🎉 Bravo! ${quizScore}/20<br><button class="btn btn-success" style="margin-top:12px;" onclick="showSection('complete')">→ Voir résumé</button></div>`;
+                } else {
+                    document.getElementById('quizPassMessage').innerHTML = `<div style="background:#fed7d7;color:var(--danger);padding:18px;border-radius:10px;">📚 Il faut 14/20. Tu as ${quizScore}/20.<br><button class="btn btn-accent" style="margin-top:12px;" onclick="initQuiz()">🔄 Réessayer</button></div>`;
+                }
+            }
+        }
+
+        // COMPLETION
+        function showCompletionScreen() {
+            const elapsed = studentData.startTime ? Math.floor((new Date() - studentData.startTime) / 1000) : 0;
+            let names = `${studentData.student1First} ${studentData.student1Last}`;
+            if (studentData.isPair) names += ` & ${studentData.student2First} ${studentData.student2Last}`;
+            
+            const requiredComplete = studentData.required.every(k => studentData.completed[k]);
+            const requiredCount = studentData.required.filter(k => studentData.completed[k]).length;
+            const optionalCount = studentData.optional.filter(k => studentData.completed[k]).length;
+            
+            let html = `<div class="completion-screen ${requiredComplete ? '' : 'incomplete'}">`;
+            html += `<div class="student-info-locked"><div style="font-size:0.75em;opacity:0.7;">🔒 NOM (VERROUILLÉ)</div><div style="margin-top:8px;">${names}</div><div style="margin-top:4px;">Classe: ${studentData.studentClass} | Temps: ${Math.floor(elapsed/60)}:${(elapsed%60).toString().padStart(2,'0')}</div></div>`;
+            
+            if (requiredComplete) {
+                html += `<div class="big-checkmark">✓</div><h2 style="color:var(--success);">JOUR 0 TERMINÉ!</h2><p>Montre cet écran à Monsieur Britt!</p>`;
+            } else {
+                html += `<div class="big-x">✗</div><h2 style="color:var(--danger);">INCOMPLET</h2><p>Complete les activités requises!</p>`;
+            }
+            
+            html += `<div class="checklist">`;
+            const names2 = {
+                lecon:'👨‍🏫 Leçon', flashcards:'🎴 Flashcards', defEN:'📖 Déf EN', defFR:'🇫🇷 Déf FR',
+                phrases:'📝 Phrases', spelling:'🔤 Orthographe', grammaire:'📚 Grammaire',
+                lecture:'📖 Lecture', creation:'✍️ Création', dessin:'🎨 Dessin ⭐', audio:'🔊 Audio', quiz:'❓ Quiz'
+            };
+            
+            for (let k of studentData.required) {
+                html += `<div class="checklist-item ${studentData.completed[k] ? 'done' : 'not-done'}"><span>${names2[k]}</span><span>${studentData.completed[k] ? '✓' : '✗'}</span></div>`;
+            }
+            for (let k of studentData.optional) {
+                html += `<div class="checklist-item optional ${studentData.completed[k] ? 'done' : ''}"><span>${names2[k]}</span><span>${studentData.completed[k] ? '✓' : '○'}</span></div>`;
+            }
+            
+            html += `</div>`;
+            html += `<p style="margin-top:15px;font-weight:bold;">${requiredCount}/${studentData.required.length} required</p>`;
+            if (optionalCount > 0) html += `<p style="color:#92400e;">+${optionalCount} bonus!</p>`;
+            html += `</div>`;
+            
+            document.getElementById('completionArea').innerHTML = html;
+        }
+
+        window.onload = function() { loadCard(); };
+    </script>
+</body>
+</html>
